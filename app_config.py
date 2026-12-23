@@ -6,7 +6,7 @@ from streamlit.errors import StreamlitSecretNotFoundError
 
 def get_config_value(name: str, default: str = "") -> str:
     environment_value = os.getenv(name)
-    if environment_value is not None:
+    if environment_value and environment_value.strip():
         return environment_value.strip()
 
     try:

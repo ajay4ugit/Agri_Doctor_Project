@@ -29,6 +29,17 @@ class ConfigValueTests(unittest.TestCase):
 
         self.assertEqual(value, "cloud-project")
 
+    def test_blank_environment_value_does_not_mask_streamlit_secret(self) -> None:
+        with patch.dict(os.environ, {"WATSONX_API_KEY": "  "}, clear=True):
+            with patch.object(
+                app_config.st,
+                "secrets",
+                {"WATSONX_API_KEY": "cloud-key"},
+            ):
+                value = app_config.get_config_value("WATSONX_API_KEY")
+
+        self.assertEqual(value, "cloud-key")
+
     def test_missing_local_secrets_uses_default(self) -> None:
         secrets = Mock()
         secrets.get.side_effect = StreamlitSecretNotFoundError("No secrets file")
