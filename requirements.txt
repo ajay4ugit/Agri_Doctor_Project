@@ -1,0 +1,4 @@
+streamlit>=1.57
+requests>=2.31
+pillow>=10.0
+python-dotenv>=1.0
